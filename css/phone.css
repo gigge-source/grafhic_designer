@@ -1,0 +1,101 @@
+/* страница не двигается вбок */
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+body{touch-action:pan-y pinch-zoom}
+main,section,footer{max-width:100%}
+
+/* ---------- плашка навигации ---------- */
+.nav-container{top:30px;width:calc(100% - 20px);padding:12px 20px}
+.nav-container nav{display:flex;gap:10px}
+
+/* папки разбросаны по области как значки на рабочем столе */
+.hero .col-img{
+    grid-column:1/13;grid-row:auto;
+    display:block;position:relative;
+    height:580px;           /* высота области; увеличь, если добавишь папки */
+    margin:20px 0 0;padding:0;
+}
+.folder-item{position:absolute;width:110px;height:380px;transform:none}
+
+.folder-item:nth-child(1){left:10%;  top:-30px}
+.folder-item:nth-child(2){left:58%; top:-50px}
+.folder-item:nth-child(3){left:14%; top:135px}
+.folder-item:nth-child(4){left:62%; top:100px}
+.folder-item:nth-child(5){left:8%;  top:285px}
+.folder-item:nth-child(6){left:59%; top:270px}
+
+.hero .big{margin-top:-130px;}
+/* ---------- первый экран ---------- */
+.hero{grid-template-rows:auto auto auto auto}
+.hero .col-img{grid-column:1/13;grid-row:auto;flex-wrap:wrap;gap:20px 12px;margin-top:20px}
+.hero .foot{grid-row:auto}
+.hero .big{font-size:min(30vw,160px);max-width:100%}
+.folder-item{width:96px;height:80px}
+
+.hero .big{font-size: 160px;
+margin-top:-130px;text-align:left}
+.hero .txt{margin-top:-10px;text-align:center;justify-self:center;align-items:center}
+.hero .txt h1,.hero .txt p{margin-left:auto;margin-right:auto}
+.txt-bottom{align-items:center}
+.hero .txt h1{max-width:none;white-space:nowrap;font-size:clamp(15px,5.2vw,22px);letter-spacing:.07em}
+.hero .txt h1 br{margin-bottom: -30px; display:none}
+.txt-bottom { margin-top: 70px;}
+
+/* ---------- заголовки секций ---------- */
+.sec-head{grid-template-columns:1fr;gap:8px}
+.sec-head .h-xl{font-size:clamp(36px,11vw,64px)}
+.h-xl,.card h3,.id-row .info h3,.about blockquote,.next .h-xl,.contact .h-xl{overflow-wrap:anywhere;word-break:break-word}
+.contact .h-xl{font-size:clamp(40px,13vw,90px)}
+.case-title .h-xl{font-size:clamp(40px,13vw,90px)}
+
+/* ---------- избранные работы ---------- */
+.w1,.w2,.w3,.w4,.w5 {
+    grid-column: 1/13 !important;
+    margin-top: 0 !important;
+    width: 100%;
+}
+.w1 .slot, .w2 .slot, .w3 .slot, .w4 .slot, .w5 .slot {
+    aspect-ratio: 4/3;
+    width: 100%;
+}
+
+/* ---------- логотипы ---------- */
+.lg{grid-auto-rows:34vw}
+.lg .l1{grid-column:1/13;grid-row:span 2}
+.lg .l2,.lg .l4{grid-column:1/7}
+.lg .l3{grid-column:7/13;grid-row:span 2}
+.lg .l5{grid-column:1/7}
+.lg .l6{grid-column:7/13}
+.lg .l7{grid-column:1/13}
+
+/* ---------- фирменный стиль ---------- */
+.id-row .info,.id-row.rev .info{grid-column:1/13;grid-row:auto;position:static}
+.id-row .imgs,.id-row.rev .imgs{grid-column:1/13;grid-row:auto}
+
+/* ---------- визуальный язык ---------- */
+.style-grid .s1,.style-grid .quote,.style-grid .s3{grid-column:1/13}
+.style-grid .s2{grid-column:4/13;margin-top:0}
+
+/* ---------- реклама ---------- */
+.ads-wrap .a1{grid-column:1/8}
+.ads-wrap .a2{grid-column:5/13;margin-top:0}
+.ads-wrap .a3{grid-column:1/9;margin-top:0}
+.ads-wrap .a4{grid-column:1/13}
+
+/* ---------- фотография ---------- */
+.ph-grid .p1,.ph-grid .p3,.ph-grid .p4{grid-column:1/13;margin-top:0}
+.ph-grid .p2{grid-column:4/13;margin-top:0}
+
+/* ---------- обо мне ---------- */
+.about .portrait,.about .txt{grid-column:1/13}
+
+/* ---------- страница кейса ---------- */
+.case-meta .cell{grid-column:span 12}
+.sys .box{grid-column:span 12}
+.gal .g1,.gal .g3{grid-column:1/13}
+.gal .g2{grid-column:3/13;margin-top:0}
+
+/* ---------- подвал ---------- */
+footer{flex-direction:column;gap:8px}
+
+.nav-container{transition:transform .3s ease,opacity .3s ease}
+.nav-container.hide{transform:translate(-50%,-150%);opacity:0;pointer-events:none}

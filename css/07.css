@@ -1,0 +1,55 @@
+/* ---------- 07 PHOTO ---------- */
+.photo {
+    padding-left: 0;
+    padding-right: 0
+}
+
+.photo .sec-head {
+    margin-left: var(--gut);
+    margin-right: var(--gut)
+}
+
+.ph-grid {
+    display: grid;
+    grid-template-columns:repeat(12, 1fr);
+    gap: var(--gap);
+    padding: 0 var(--gut)
+}
+
+.ph-grid .p1 {
+    grid-column: 1/8
+}
+
+.ph-grid .p1 .slot {
+    aspect-ratio: 3/2
+}
+
+.ph-grid .p2 {
+    grid-column: 8/13;
+    margin-top: 25%
+}
+
+.ph-grid .p2 .slot {
+    aspect-ratio: 2/3
+}
+
+.ph-grid .p3 {
+    grid-column: 2/6
+}
+
+.ph-grid .p3 .slot {
+    aspect-ratio: 2/3
+}
+
+.ph-grid .p4 {
+    grid-column: 6/13;
+    margin-top: -8%
+}
+
+.ph-grid .p4 .slot {
+    aspect-ratio: 16/10
+}
+
+.ph-grid .slot img {
+    filter: grayscale(1) contrast(1.05)
+}
