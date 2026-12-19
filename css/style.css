@@ -771,3 +771,156 @@ footer {
         gap: 12px;
     }
 }
+
+
+/* ==========================================================================
+   16. Страница кейса: шаблон по 6 вопросам
+   ========================================================================== */
+.case-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.case-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px var(--gut);
+    padding: 20px 0;
+    border-top: 1px solid;
+    border-bottom: 1px solid;
+}
+
+.case-meta dt {
+    color: var(--wine);
+    margin-bottom: 6px;
+}
+
+.case-meta dd {
+    font-size: 15px;
+}
+
+.case-lead {
+    max-width: 62ch;
+    font-size: clamp(17px, 1.6vw, 22px);
+}
+
+.case-blocks {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 32px var(--gut);
+}
+
+.case-blocks li {
+    border-top: var(--line);
+    padding-top: 14px;
+}
+
+.case-blocks .num {
+    font: normal 14px var(--display);
+    color: var(--wine);
+}
+
+.case-blocks h3 {
+    font: 700 clamp(20px, 2vw, 30px)/1 var(--display);
+    text-transform: uppercase;
+    margin: 10px 0;
+}
+
+/* чередование масштаба: широкий кадр, затем пара */
+.case-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.case-gallery .slot {
+    aspect-ratio: 4 / 5;
+}
+
+.case-gallery .slot:nth-child(3n + 1) {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+}
+
+.case-end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+@media (max-width: 700px) {
+    .case-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .case-gallery .slot,
+    .case-gallery .slot:nth-child(3n + 1) {
+        aspect-ratio: 4 / 5;
+    }
+}
+/* кейс: картинки в натуральных пропорциях, без обрезки */
+#case .slot { aspect-ratio: auto; background: var(--graphite); }
+#case .slot img { position: static; width: 100%; height: auto; filter: none; }
+.case-gallery { align-items: start; }
+.case-gallery .slot:nth-child(3n + 1) { grid-column: 1 / -1; }
+/* пары: одинаковый размер, лёгкая обрезка по краям */
+#case .case-gallery .slot:not(:nth-child(3n + 1)) {
+    aspect-ratio: 4 / 3;
+    background: var(--graphite);
+}
+
+#case .case-gallery .slot:not(:nth-child(3n + 1)) img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* обложка + текст рядом */
+.case-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--gut);
+    align-items: start;
+}
+
+.case-info {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    position: sticky;
+    top: 100px;
+}
+
+.case-info .case-meta {
+    grid-template-columns: 1fr;
+}
+
+@media (max-width: 820px) {
+    .case-hero { grid-template-columns: 1fr; }
+    .case-info { position: static; order: 0; }
+}
+/* данные проекта в превью на главной */
+.row-meta {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(242, 236, 222, .3);
+}
+
+.row-meta dt {
+    opacity: .7;
+    margin-bottom: 2px;
+}
+
+.row-meta dd {
+    font-size: 15px;
+}
+
+
