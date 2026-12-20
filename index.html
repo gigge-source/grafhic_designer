@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>GURI — графический дизайнер</title>
     <meta name="description" content="Портфолио GURI: логотипы, фирменный стиль, упаковка и фотография.">
-    <link href="https://fonts.cdnfonts.com/css/evolventa" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;500&display=swap"
           rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
@@ -163,12 +162,20 @@
         {
             id: 'verma',
             title: 'Verma Brew',
+            pairs: true,
             kind: 'Визуальная концепция кофейного бренда',
             deliverables: 'Логотип, серия из шести дизайнов стаканчиков',
             role: '', client: '',
             task: '', audience: '', constraints: '', ideas: '', solution: '', result: '',
             desc: 'Визуальная концепция кофейного бренда, построенная на сочетании анималистичных принтов и природных оттенков. Разработана серия из шести дизайнов стаканчиков, объединённых общим логотипом.',
-            images: ['verma-02.jpg', 'verma-03.jpg']
+            images: ['verma-02.jpg',
+                'verma-03.jpg',
+                'verma-04.jpg',
+                'verma-05.jpg',
+                'verma-06.jpg',
+                'verma-07.jpg',
+                'verma-07.jpg'
+            ]
         },
         {
             id: 'festival',
@@ -183,12 +190,19 @@
         {
             id: 'bijou',
             title: 'SUMU',
+            pairs: true,
             kind: 'Фирменный стиль бренда украшений',
             deliverables: '',
             role: '', client: '',
             task: '', audience: '', constraints: '', ideas: '', solution: '', result: '',
             desc: 'Фирменный стиль бренда украшений, основанный на сочетании выразительной типографики и лаконичной графики. Визуальная концепция формирует целостный образ бренда и подчёркивает индивидуальность его продукции.',
-            images: ['bijou-02.jpg']
+            images: ['bijou-02.jpg',
+                'bijou-03.jpg',
+                'bijou-04.jpg',
+                'bijou-05.jpg',
+                'bijou-06.jpg',
+                'bijou-07.jpg'
+            ]
         }
     ];
 
@@ -342,7 +356,7 @@
         </aside>
     </div>
     ${blocks.length ? `<ol class="case-blocks">${blocks.map((b, n) => `<li><span class="num">${pad(n + 1)}</span><h3>${b[0]}</h3><p>${b[1]}</p></li>`).join('')}</ol>` : ''}
-    ${rest.length ? `<div class="case-gallery">${rest.map(f => slot(f)).join('')}</div>` : ''}
+    ${rest.length ? `<div class="case-gallery${p.pairs ? ' pairs' : ''}">${rest.map(f => slot(f)).join('')}</div>` : ''}
     <div class="case-end">
         <a class="btn" href="https://t.me/guriklbv">Обсудить похожий проект</a>
         <a class="btn" href="#/work/${next.id}">Следующий: ${next.title}</a>
