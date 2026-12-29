@@ -210,11 +210,11 @@
 
     const FOLDERS = [
         ['логотипы', ['logo-02.png', 'logo-01.png', 'logo-03.png']],
-        ['плакаты', ['poster-02.jpg', 'poster-01.jpg']],
-        ['упаковка', ['work-01.jpg', 'work-02.jpg']],
-        ['фотографии', []],
-        ['другие работы', []],
-        ['контакты', null]
+        ['упаковка', ['work-01.jpg', 'work-02.jpg','work-03.jpg']],
+        ['фотографии', ['photo-01.jpg','photo-02.jpg','photo-03.jpg','photo-04.jpg','photo-05.jpg','photo-06.jpg']],
+        ['услуги', 'services'],
+        ['этапы работы', 'process'],
+        ['контакты', 'contact']
     ];
 
     document.querySelectorAll('[data-set]').forEach(el => {
@@ -305,8 +305,10 @@
         b.className = 'folder';
         b.innerHTML = `<div class="folder-bg" style="background-image:url(img/${icon}.png)"></div><span>${title}</span>`;
         b.firstElementChild.dataset.icon = icon;
-        b.onclick = () => files ? openFolder(title, files) : location.hash = 'contact';
-        $('#desk').append(b);
+        b.onclick = () => Array.isArray(files)
+            ? openFolder(title, files)
+            : document.getElementById(files).scrollIntoView({behavior: 'smooth'});
+        $('#desk').append(b);        $('#desk').append(b);
     });
     addEventListener('keydown', e => {
         if (e.key === 'Escape') [...document.querySelectorAll('.win')].sort((a, b) => b.style.zIndex - a.style.zIndex)[0]?.remove();
